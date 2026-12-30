@@ -67,7 +67,7 @@ docker run -d \
   -e ADMIN_USERNAME=admin \
   -e ADMIN_PASSWORD=changeme \
   -e JWT_SECRET=change-me-in-production \
-  liveinaus/bemby:latest
+  ghcr.io/cj1354421348/bemby:latest
 ```
 
 默认值：端口 `3000`，数据库 `/app/data/bemby.db`，时区 UTC。如需指定时区，追加 `-e TZ=Asia/Shanghai`。
@@ -77,25 +77,16 @@ docker run -d \
 
 ## 一键部署
 
-不熟悉命令行或 Docker 的用户可通过以下云平台快速部署 Bemby，无需在本地安装任何工具。
-
 > Bemby 使用 SQLite 存储数据。请确认所选平台支持**持久化存储卷**，否则服务重启后数据会丢失。
 
-### Railway（推荐）
+可将本仓库构建出的 GHCR 镜像 `ghcr.io/cj1354421348/bemby:latest` 部署到 Railway、Render 等支持 Docker 的云平台：把持久化卷挂载到 `/app/data`，并设置以下环境变量：
 
-Railway 支持直接从 Docker Hub 镜像部署，无需 Fork 或连接 GitHub。新账户每月赠送 **$5 免费额度**，无需绑定信用卡。
+- `ADMIN_USERNAME` — 管理员用户名
+- `ADMIN_PASSWORD` — 管理员密码
+- `JWT_SECRET` — 随机长字符串，可用 `openssl rand -hex 32` 生成
+- `TZ` — 时区（可选，默认 `Asia/Shanghai`）
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/bemby?referralCode=o7RbM-&utm_medium=integration&utm_source=template&utm_campaign=generic)
-
-点击按钮，按以下步骤完成配置：
-
-1. 在部署页面填写以下环境变量：
-   - `ADMIN_USERNAME` — 管理员用户名
-   - `ADMIN_PASSWORD` — 管理员密码
-   - `JWT_SECRET` — 随机长字符串，可用 `openssl rand -hex 32` 生成
-   - `TZ` — 时区（可选，默认 `Asia/Shanghai`）
-2. 点击 **Deploy** 等待部署完成
-3. 部署完成后，点击服务进入 **Settings** 标签页，滚动至 **Networking → Public Networking**，点击 **Generate Domain** 获取访问地址（格式为 `*.up.railway.app`）
+镜像由本仓库的 GitHub Actions 自动构建并推送到 GHCR。
 
 ---
 
@@ -151,7 +142,7 @@ Railway 支持直接从 Docker Hub 镜像部署，无需 Fork 或连接 GitHub�
 **所需工具：** Node.js 20+、Git
 
 ```bash
-git clone https://github.com/liveinaus/Bemby.git
+git clone https://github.com/cj1354421348/Bemby.git
 cd Bemby
 ./dev.sh
 ```
@@ -340,7 +331,7 @@ docker run -d \
   -e ADMIN_USERNAME=admin \
   -e ADMIN_PASSWORD=changeme \
   -e JWT_SECRET=change-me-in-production \
-  liveinaus/bemby:latest
+  ghcr.io/cj1354421348/bemby:latest
 ```
 
 Defaults: port `3000`, database at `/app/data/bemby.db`, timezone UTC. To set a timezone add `-e TZ=Australia/Sydney`.
@@ -350,25 +341,16 @@ Defaults: port `3000`, database at `/app/data/bemby.db`, timezone UTC. To set a 
 
 ### One-click Deploy
 
-Not comfortable with the command line or Docker? Deploy Bemby to a cloud platform in a few clicks — no local tooling required.
-
 > Bemby uses SQLite for storage. Make sure your chosen platform supports a **persistent volume**, otherwise data is lost on every restart.
 
-#### Railway *(recommended)*
+Deploy the image built from this repository, `ghcr.io/cj1354421348/bemby:latest`, on a Docker-capable platform such as Railway or Render. Mount a persistent volume at `/app/data` and set:
 
-Railway can deploy directly from the Docker Hub image — no GitHub fork or account connection needed. New accounts get **$5 free credit per month** with no credit card required.
+- `ADMIN_USERNAME` — your admin username
+- `ADMIN_PASSWORD` — your admin password
+- `JWT_SECRET` — any long random string (e.g. `openssl rand -hex 32`)
+- `TZ` — your timezone (optional, defaults to `Asia/Shanghai`)
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/bemby?referralCode=o7RbM-&utm_medium=integration&utm_source=template&utm_campaign=generic)
-
-Click the button and follow these steps:
-
-1. Fill in the environment variables when prompted:
-   - `ADMIN_USERNAME` — your admin username
-   - `ADMIN_PASSWORD` — your admin password
-   - `JWT_SECRET` — any long random string (e.g. `openssl rand -hex 32`)
-   - `TZ` — your timezone (optional, defaults to `Asia/Shanghai`)
-2. Click **Deploy** and wait for the deployment to complete
-3. Once deployed, open the service → **Settings** tab → scroll to **Networking → Public Networking** → click **Generate Domain** to get your public URL (e.g. `your-app.up.railway.app`)
+The image is built automatically by this repository's GitHub Actions workflow and pushed to GHCR.
 
 ---
 
@@ -424,7 +406,7 @@ Go to **Settings** to configure:
 **Requirements:** Node.js 20+, Git
 
 ```bash
-git clone https://github.com/liveinaus/Bemby.git
+git clone https://github.com/cj1354421348/Bemby.git
 cd Bemby
 ./dev.sh
 ```
