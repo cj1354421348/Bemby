@@ -1,0 +1,35 @@
+# 1Panel：容器 -> 编排 -> 创建编排 -> 粘贴本文件
+# 镜像由 GitHub Actions 构建并推送到 GHCR（见 .github/workflows/docker-publish.yml）
+# 部署前务必修改 ADMIN_PASSWORD 和 JWT_SECRET
+# 数据目录：本编排文件同级的 ./data 目录，映射到容器内 /app/data
+
+services:
+  bemby:
+    image: ghcr.io/cj1354421348/bemby:latest
+    pull_policy: always
+    container_name: bemby
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-CHANGE_ME_BEFORE_START}
+      JWT_SECRET: ${JWT_SECRET:-CHANGE_ME_BEFORE_START_LONG_RANDOM_STRING}
+      TZ: ${TZ:-Asia/Shanghai}
+      PORT: "3000"
+      DB_PATH: /app/data/bemby.db
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
